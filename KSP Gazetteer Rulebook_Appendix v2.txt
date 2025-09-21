@@ -1,0 +1,932 @@
+**ANNEXES**
+
+All annexes are informative and supplementary to the main standard.
+
+──────────────────────────────────────────
+
+Annex A (informative)  
+IAU Descriptor Terms  
+
+Reference URL: https://planetarynames.wr.usgs.gov/DescriptorTerms  
+
+This external resource provides the official list of feature-type terms used in planetary nomenclature.
+
+──────────────────────────────────────────
+
+Annex B (informative)  
+Romanisation Tables  
+
+B.1 Cyrillic (ISO 9)  
+А а = A a, Б б = B b, В в = V v, Г г = G g, Д д = D d, Е е = E e  
+Ж ж = Ž ž, З з = Z z, И и = I i, К к = K k, Л л = L l, М м = M m  
+Н н = N n, О о = O o, П п = P p, Р р = R r, С с = S s, Т т = T t  
+У у = U u, Ф ф = F f, Х х = H h, Ц ц = C c, Ч ч = Č č, Ш ш = Š š  
+Щ щ = Šč šč, Ы ы = Y y, Э э = È è, Ю ю = Ju ju, Я я = Ja ja  
+
+B.2 Devanagari (ISO 15919 excerpt)  
+अ = a, आ = ā, इ = i, ई = ī, उ = u, ऊ = ū  
+क = k, ख = kh, ग = g, घ = gh, च = c, छ = ch  
+ज = j, झ = jh, त = t, थ = th, द = d, ध = dh  
+प = p, फ = ph, ब = b, भ = bh  
+
+B.3 Arabic (ISO 233-2 excerpt)  
+ا = a, ب = b, ت = t, ج = j, ح = ḥ, خ = kh  
+د = d, ر = r, ز = z, س = s, ش = sh, ص = ṣ  
+ض = ḍ, ط = ṭ, ع = ', غ = gh, ف = f, ق = q  
+
+B.4 Hebrew (ISO 259-2 excerpt)  
+א = ', ב = b/v, ג = g, ד = d, ה = h, ו = v  
+ז = z, ח = ḥ, ט = ṭ, י = y, כ = k/kh, ל = l  
+מ = m, נ = n, ס = s, ע = ', פ = p/f, צ = ṣ  
+ק = q, ר = r, ש = sh/s, ת = t  
+
+B.5 Koine Greek (Scholarly Transliteration)  
+Α α = A a, Β β = B b, Γ γ = G g, Δ δ = D d, Ε ε = E e, Ζ ζ = Z z  
+Η η = Ē ē, Θ θ = Th th, Ι ι = I i, Κ κ = K k, Λ λ = L l, Μ μ = M m  
+Ν ν = N n, Ξ ξ = X x, Ο ο = O o, Π π = P p, Ρ ρ = R r, Σ σ/ς = S s  
+Τ τ = T t, Υ υ = U u/Y y, Φ φ = Ph ph, Χ χ = Ch ch, Ψ ψ = Ps ps, Ω ω = Ō ō  
+
+Examples: Ἀπόλλων = Apollōn, Σαλαμίς = Salamis, Ἑλλάς = Hellas, Ἰωάννης = Iōannēs  
+
+──────────────────────────────────────────
+
+Annex C (informative)  
+Approved Terminology Lists  
+
+C.1 Australian English  
+arvo = afternoon, barbie = barbecue, bloke = man/fellow, brekkie = breakfast  
+dunny = toilet, mate = friend, snag = sausage, sheila = woman, tucker = food  
+
+C.2 British English  
+chap = man/fellow, chuffed = pleased/delighted, gutted = bitterly disappointed  
+loo = toilet, quid = one pound sterling, blimey = exclamation, brilliant = excellent  
+
+C.3 American English  
+buddy = friend, guy = man, awesome = excellent, dude = man/person  
+cool = excellent, neat = good, swell = excellent  
+
+──────────────────────────────────────────
+
+Annex D (informative)  
+JSON Schema Specifications  
+
+D.1 Complete Gazetteer Schema with Composite Biome Support  
+
+    {
+      "schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Complete Planetary Gazetteer",
+      "type": "object",
+      "properties": {
+        "body": {"type": "string"},
+        "theme": {"type": "string"},
+        "timestamp": {"type": "string", "format": "date-time"},
+        "sorting_criteria": {"type": "string", "enum": ["alphabetical", "size_desc", "coordinate", "user_defined"]},
+        "sorting_documentation": {"type": "string"},
+        "source_provenance": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "biome": {"type": "string"},
+              "source": {"type": "string", "enum": ["KSP_Wiki", "KSP_GitHub", "Map_Legend"]},
+              "reference": {"type": "string"}
+            }
+          }
+        },
+        "subdivision_summary": {
+          "type": "object",
+          "properties": {
+            "composite_biomes_identified": {"type": "array", "items": {"type": "string"}},
+            "subdivision_threshold": {"type": "number", "minimum": 0.01, "maximum": 0.25},
+            "total_subdivisions_created": {"type": "integer"}
+          }
+        },
+        "romanisation_policy": {
+          "type": "object",
+          "properties": {
+            "mandarin": {"type": "string", "enum": ["Wade-Giles"]},
+            "cantonese": {"type": "string", "enum": ["Yale"]},
+            "japanese": {"type": "string", "enum": ["Hepburn"]},
+            "korean": {"type": "string", "enum": ["Revised_Romanisation"]},
+            "other_scripts": {"type": "object"}
+          }
+        },
+        "global_duplicate_scan": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {"type": "string"},
+              "conflict_type": {"type": "string"},
+              "resolution": {"type": "string"}
+            }
+          }
+        },
+        "biome_types": {
+          "type": "object",
+          "properties": {
+            "Planitia": {"$ref": "#/definitions/biome_type_section"},
+            "Mons": {"$ref": "#/definitions/biome_type_section"},
+            "Mare": {"$ref": "#/definitions/biome_type_section"},
+            "Crater": {"$ref": "#/definitions/biome_type_section"},
+            "Regio": {"$ref": "#/definitions/biome_type_section"},
+            "Other": {"$ref": "#/definitions/biome_type_section"}
+          }
+        },
+        "justification_report": {"type": "object"},
+        "audit_trail": {"type": "array"}
+      },
+      "definitions": {
+        "biome_type_section": {
+          "type": "object",
+          "properties": {
+            "features": {
+              "type": "array",
+              "items": {"$ref": "#/definitions/gazetteer_entry"}
+            },
+            "sorting_order": {"type": "array", "items": {"type": "string"}},
+            "subdivision_info": {"type": "object"}
+          }
+        },
+        "gazetteer_entry": {
+          "type": "object",
+          "properties": {
+            "FullName": {"type": "string"},
+            "Biome": {"type": "string"},
+            "BiomeSubdivision": {"type": "string"},
+            "FeatureType": {"type": "string"},
+            "Explanation": {"type": "string"},
+            "LangRom": {"type": "string"},
+            "PrivateUseFlag": {"type": "boolean"},
+            "Status": {"type": "string"},
+            "CompositeParent": {"type": "string"},
+            "SubdivisionMethod": {"type": "string", "enum": ["threshold_area", "manual_merge"]},
+            "SortingRank": {"type": "integer"},
+            "SimilarityScore": {"type": "number"},
+            "CulturalSensitivityFlag": {"type": "boolean"}
+          },
+          "required": ["FullName", "Biome", "FeatureType", "LangRom"]
+        }
+      }
+    }
+
+D.2 Validation Rules  
+
+- If PrivateUseFlag is true, Status must be present and equal to "PRIVATE USE ONLY"  
+- SortingCriteria must be from controlled vocabulary  
+- SubdivisionMethod must be from enumerated values  
+- Subdivision_threshold must be between 0.01 and 0.25  
+
+──────────────────────────────────────────
+
+Annex E (informative)  
+Format and Justification Examples  
+
+E.1 Mandatory Table Format  
+The following example illustrates the correct application of the mandatory markdown table format specified in Clause 10.1.1.1.
+
+| Proposed name | Feature type (descriptor name with English translation in parentheses) | Biome / Location on Map | Detailed explanation of namesake |
+| --- | --- | --- | --- |
+| Jump Regio | Regio (Region) | North Pole | Named for Weekly Shōnen Jump, a best-selling manga anthology magazine published in Japan by Shueisha, which has serialized many of the most famous manga series in history. |
+| Pistachio Terra | Terra (Extensive land mass) | Highlands | Named for pistachio, a popular flavor of ice cream and gelato known for its distinct green color, similar to Minmus itself. |
+| Ahti Planitia | Planitia (Plain) | Lowlands | Named for Ahti, a heroic character and god of the sea in Finnish mythology. |
+
+E.2 Theme Justification Examples  
+
+* **Example for an "Ice Cream" theme on Minmus:**  
+  "**Theme Justification:** Minmus's mint-green, crystalline appearance, combined with its lumpy, mountainous terrain, strongly evokes scoops of ice cream. Naming its mountains after various types of ice cream and frozen desserts from around the world is a whimsical and fitting tribute to the planet's unique visual character, aligning perfectly with the playful spirit of KSP."
+
+* **Example for a "Manga Artists" theme on Minmus:**  
+  "**Theme Justification:** Minmus's flat, expansive, and pristine surfaces are like blank sheets of paper, waiting for a story to be told. This theme honors the master storytellers of manga, whose creative works have inspired imagination and wonder globally. Just as these artists fill paper with worlds, Kerbals will fill these flats with bases and flags. The use of both *Planitia* for the main flats and *Sinus* for smaller, inset flats mirrors the structure of a manga page with its main panels and smaller, detailed insets."
+
+* **Example for a "Greek Mythology" theme on Laythe:**  
+  "**Theme Justification:** Laythe's oceanic nature and Earth-like atmosphere make it reminiscent of the ancient Greek conception of the world as islands surrounded by vast seas. The classical tradition of naming celestial features after mythological figures finds perfect expression here, where Poseidon's realm meets the cosmos. Each named feature becomes a bridge between ancient wisdom and space-age exploration."
+
+E.3 Explanatory Context Policy Examples  
+
+* **Example 1: Assumed Context - Eponymous Country (Clause 8.6.1.a)**  
+  **Language:** Finnish  
+  **Correct Explanation:** "Named for Ahti, a hero in Finnish mythology."
+
+* **Example 2: Assumed Context - High-Influence Language (Clause 8.6.1.b)**  
+  **Language:** Cantonese  
+  **Correct Explanation:** "Named for 'yum cha,' a traditional Cantonese brunch involving tea and dim sum."
+
+* **Example 3: Assumed Context - High-Influence Language (Clause 8.6.1.b)**  
+  **Language:** Tamil  
+  **Correct Explanation:** "Named for Valluvar, a celebrated Tamil poet and philosopher."
+
+* **Example 4: Necessary Context - Trans-national Language (Clause 8.6.2)**  
+  **Language:** Quechua  
+  **Correct Explanation:** "Named for Inti, the sun god in Quechua traditions of the Andean regions of South America."
+
+* **Example 5: Necessary Context - Regional Indian Language (Clause 8.6.2.c)**  
+  **Language:** Marathi  
+  **Correct Explanation:** "Named for Shivaji, a revered warrior king from the history of the Marathi-speaking people of Western India."
+
+E.4 Composite Biome Subdivision Examples  
+
+* **Minmus Minor Craters Subdivision:**  
+  Composite biome "Minor Craters" identified with 4 discrete patches  
+  Subdivision plan: Patch A (15% of composite area), Patch B (12%), Patch C (8%), Patch D (5%)  
+  Individual names: Gagarin (Patch A), Armstrong (Patch B), Tereshkova (Patch C), Glenn (Patch D)
+
+──────────────────────────────────────────
+
+Annex F (informative)  
+Language-Quota Implementation  
+
+F.1 Enhanced Quota Tracker Implementation  
+
+    class EnhancedQuotaTracker:
+      def __init__(self):
+        self.total_names = 0
+        self.family_counts = {"Major": 0, "Regional": 0, "Indigenous": 0}
+        self.biome_type_distribution = {}
+        self.composite_subdivisions = {}
+        self.language_registry = {
+          "high_influence": ["Cantonese", "Basque", "Tamil"],
+          "india_recognized": ["Urdu", "Bengali", "Tamil", "Hindi", "Sanskrit"]
+        }
+        
+      def update(self, name, language_family, biome_type, language_name, is_subdivision=False, parent_biome=None):
+        self.total_names += 1
+        self.family_counts[language_family] += 1
+        
+        if biome_type not in self.biome_type_distribution:
+          self.biome_type_distribution[biome_type] = {"total": 0, "subdivisions": 0}
+        
+        self.biome_type_distribution[biome_type]["total"] += 1
+        
+        if is_subdivision:
+          self.biome_type_distribution[biome_type]["subdivisions"] += 1
+          if parent_biome not in self.composite_subdivisions:
+            self.composite_subdivisions[parent_biome] = 0
+          self.composite_subdivisions[parent_biome] += 1
+        
+        self.check_thresholds()
+        
+      def determine_context_requirement(self, language_name):
+        if language_name in self.language_registry["high_influence"]:
+          return "assumed"
+        elif language_name in self.language_registry["india_recognized"]:
+          return "assumed_india"
+        else:
+          return "necessary"
+        
+      def generate_subdivision_report(self):
+        report = "Composite Biome Subdivision Summary:\n"
+        for parent, count in self.composite_subdivisions.items():
+          report += f"  {parent}: {count} subdivisions created\n"
+        return report
+        
+      def generate_biome_type_report(self):
+        report = "Biome Type Distribution:\n"
+        for biome_type, data in self.biome_type_distribution.items():
+          percentage = (data["total"] / self.total_names) * 100
+          subdivision_info = f" ({data['subdivisions']} subdivisions)" if data["subdivisions"] > 0 else ""
+          report += f"  {biome_type}: {data['total']} features ({percentage:.1f}%){subdivision_info}\n"
+        return report
+
+F.2 India-Specific Language Policy  
+
+For "Names of a planet in various languages" themes:  
+- Recognized National/Heritage Languages: Urdu (Pakistan), Bengali (Bangladesh), Tamil (Sri Lanka/Singapore), Hindi, Sanskrit  
+- Regional Treatment: All other Indian languages receive regional clarification to reduce synonym collisions  
+- Context Requirement: Recognized languages require no regional qualifier; others do
+
+──────────────────────────────────────────
+
+Annex G (informative)  
+Solar System Body Names  
+
+G.1 Planets  
+
+Mercury (Mercurius), Venus (Venus), Earth (Terra), Mars (Mars)  
+Jupiter (Iuppiter), Saturn (Saturnus), Uranus (Uranus), Neptune (Neptunus)
+
+G.2 Dwarf Planets  
+
+Pluto (Pluto), Eris (Eris), Ceres (Ceres), Makemake (Makemake), Haumea (Haumea)
+
+G.3 Natural Satellites  
+
+Earth Moon: Moon (Luna)  
+Mars Moons: Phobos (Phobos), Deimos (Deimos)  
+Jupiter Moons: Io (Io), Europa (Europa), Ganymede (Ganymedes), Callisto (Callisto)  
+Saturn Moons: Mimas (Mimas), Enceladus (Enceladus), Tethys (Tethys), Dione (Dione), Rhea (Rhea), Titan (Titan), Iapetus (Iapetus)  
+Uranus Moons: Miranda (Miranda), Ariel (Ariel), Umbriel (Umbriel), Titania (Titania), Oberon (Oberon)  
+Neptune Moons: Triton (Triton), Nereid (Nereid)
+
+G.4 Usage Notes  
+
+These names trigger informational flags when used as proper names in KSP feature naming. Endonyms with descriptors (e.g., "Mercure Planitia") are permitted. Exact duplicates are flagged but not blocked in private-use sessions.
+
+──────────────────────────────────────────
+
+Annex H (informative)  
+Glossary  
+
+assume-yes mode  
+Default automated behavior that auto-approves non-critical decisions while logging them  
+
+biome type category  
+IAU-style geological classification grouping (Planitia, Mons, Mare, Crater, Regio, Other)  
+
+biome  
+Distinct ecological region on a planetary surface with unique characteristics, treated as a single feature  
+
+composite biome  
+Plural-named biome category requiring subdivision into individual features according to Clause 6.9  
+
+completeness mandate  
+Requirement that all outputs include full naming schemes according to Clause 10.6  
+
+cultural self-explanation  
+Principle for determining when geographical context is needed in explanations  
+
+descriptor  
+IAU-standard term indicating geological feature type (Mons, Mare, Planitia, etc.)  
+
+descriptor flexibility  
+Ability to use mixed but related descriptors within same biome type table  
+
+endonym  
+Name of a place in the local or native language  
+
+focused theme  
+A naming theme centered on a specific culture, topic, or language family (e.g., "Manga Artists," "Greek Mythology") where language diversity quotas do not apply  
+
+general biome  
+A biome with a generic topographical name (e.g., 'Highlands', 'Poles') for which subdivision is permitted  
+
+global duplicate scan  
+Process to identify potential naming conflicts with known astronomical bodies  
+
+granularity rationale  
+Justification required when subdivision threshold is reduced below 2%  
+
+IAU-style format  
+Professional gazetteer organization following International Astronomical Union standards  
+
+justification report  
+Comprehensive documentation of naming rationale, including theme justification, analysis of language quota applicability, and compliance validation  
+
+Koine Greek  
+Common Greek dialect used in classical and New Testament texts (4th century BCE – 6th century CE)  
+
+large-language-model agent  
+Artificial intelligence system implementing this standard  
+
+Levenshtein distance  
+Measure of similarity between two text strings based on character edits required  
+
+mandatory processing requirement  
+Execution of all applicable clauses according to Clause 4.14  
+
+phonetic similarity check  
+Post-romanisation validation using Double-Metaphone-style heuristics  
+
+private use designation  
+Internal metadata marking for names using copyrighted material, restricted to non-commercial personal use  
+
+proper name  
+Unique identifier portion of a planetary feature name (excludes descriptor)  
+
+recognized high-influence languages  
+Languages that are globally recognizable without additional context (Cantonese, Basque, Tamil)  
+
+romanisation  
+Process of converting non-Latin scripts to Latin alphabet using standardized systems  
+
+similarity threshold  
+Maximum allowable resemblance between names on the same celestial body  
+
+sorting criteria  
+Methodology for organizing features within biome type tables  
+
+source provenance snapshot  
+Record of KSP Wiki, GitHub, or Map Legend sources used for each biome  
+
+specific localized feature  
+A biome representing a distinct, singular landform (e.g., 'Canyons', 'Mountains') for which subdivision is prohibited  
+
+subdivision plan  
+Analysis and proposal for dividing composite biomes into individual named features  
+
+subdivision threshold  
+Minimum patch size for creating individual subdivisions (default 2% of composite biome)  
+
+theme  
+Unifying cultural, linguistic, or conceptual framework for naming features  
+
+theme justification  
+The documented rationale explaining why a specific theme was selected, analysing its cultural appropriateness and its relevance to the celestial body's physical or fictional characteristics  
+
+ultimate user directive  
+Principle that explicit user instructions override non-critical system checks  
+
+vast homogeneous feature  
+A specific, named biome representing a large, geographically uniform region, such as a sea or ocean, for which subdivision is permitted  
+
+──────────────────────────────────────────
+
+Annex I (informative)  
+Frequently Asked Questions  
+
+I.1 General Operation Questions  
+
+Q: How does the system handle plural biome names like "Minor Craters"?  
+A: Plural biomes are treated as composite biomes requiring subdivision according to Clause 6.9. The large-language-model agent analyzes the biome map to identify discrete patches and proposes individual naming for each significant feature.
+
+Q: Can I control how composite biomes are subdivided?  
+A: Yes, use commands such as subdivision_threshold to set minimum patch sizes, modify_subdivision to adjust the number of divisions, and merge_patches to combine patches as needed.
+
+Q: What happens if I don't want a composite biome subdivided?  
+A: You can override subdivision with user commands, but the system will flag this as potentially reducing naming accuracy and detail.
+
+Q: How does "assume-yes" mode work?  
+A: The system automatically approves non-critical decisions (similarity flags, descriptor choices, subdivision plans) while logging all actions. Only critical errors (missing inputs, corrupted data) cause the system to halt.
+
+I.2 Technical Implementation Questions  
+
+Q: How are subdivided features organized in the output?  
+A: Subdivided features appear in their appropriate IAU biome type tables with notation showing their parent biome (e.g., "Minor Craters (Patch A)").
+
+Q: Can I request a complete naming scheme in plain English?  
+A: Yes, use phrases like "Create a complete naming scheme for [body] using [theme]" and the large-language-model agent will generate IAU-style categorized tables with composite biome handling according to Clause 4.12.
+
+Q: How do I get detailed explanations for subdivision decisions?  
+A: Use the justification command to access comprehensive reports including subdivision methodology, patch identification rationale, and composite biome analysis.
+
+Q: What if a composite biome has too many small patches?  
+A: The system applies subdivision thresholds (default 2% of composite biome area) and can merge smaller patches or group them under "Other [Parent Biome]" designation.
+
+I.3 Language and Cultural Questions  
+
+Q: When do I need to provide geographical context for language names?  
+A: The system automatically determines this based on Clause 8.6. High-influence languages (Cantonese, Basque, Tamil) and country-eponymous languages (Finnish, Japanese) need no context. Others require brief geographical clarification.
+
+Q: How does the system handle Indian languages?  
+A: For "Names of a planet in various languages" themes, only Urdu, Bengali, Tamil, Hindi, and Sanskrit are treated as self-explanatory. Other Indian languages receive regional clarification to avoid synonym collisions.
+
+Q: Can I use copyrighted material in my themes?  
+A: Yes, for private use. The system tracks this internally but doesn't block or mark copyrighted content in outputs, as this standard is designed for entertainment purposes in private sessions.
+
+──────────────────────────────────────────
+
+Annex J (informative)  
+Private-use Note and Audit Handling  
+
+J.1 Intellectual Property Handling  
+The standard adopts an informational-only approach to intellectual property:
+- Detection of copyrighted, trademarked, or fictional material is logged internally  
+- No blocking or user prompts occur during generation  
+- Markdown outputs contain no IP status markings  
+- JSON metadata retains IP flags for audit purposes  
+- All content is assumed to be for private, non-commercial enjoyment
+
+J.2 Audit Trail for Private Use  
+Internal audit logs capture:
+- Timestamp of any IP content detection  
+- Classification of content type (copyright, trademark, fictional)  
+- Source theme that triggered detection  
+- User session context  
+- Disclaimer: "Private recreation context: IP checks informational only"
+
+J.3 Cultural and Political Content  
+- Modern political figures and movements receive informational flags only  
+- No blocking or restriction occurs  
+- Sensitivity notes are included in justification reports  
+- User freedom to include controversial content is preserved for private enjoyment  
+- Full audit trail maintained for accountability
+
+J.4 Traditional Prohibited Elements (Informational Only)  
+The following receive informational flags but are not blocked:
+- Potentially offensive terms (subject to user override)  
+- Contemporary political figures  
+- Religious content requiring cultural consultation  
+- Trademarked commercial content  
+- Fictional character names
+
+J.5 Export Considerations  
+- When exporting for public use, users are responsible for reviewing IP content  
+- JSON metadata provides complete IP audit trail  
+- Recommendation: Review flagged content before any publication  
+- Private use exception applies only to personal, non-commercial contexts
+
+──────────────────────────────────────────
+
+Annex K (informative)  
+Decision Flowcharts  
+
+K.1 Composite Biome Detection and Subdivision  
+    Input Biome Names → Check for Plural Forms → Identify Composite Biomes →  
+    Analyze Biome Map → Calculate Patch Areas → Apply Subdivision Threshold (2% default) →  
+    Generate Subdivision Plan → Auto-approve in Assume-Yes Mode → Execute Subdivision →  
+    Individual Naming → Biome Type Classification
+
+K.2 Enhanced Biome Type Categorization  
+    Input Biomes → Identify Geological Nature → Check for Composite Status →  
+    Plains/Flats/Lowlands → Planitia Category → Subdivision if Needed  
+    Hills/Mountains/Highlands → Mons Category → Subdivision if Needed  
+    Seas/Shores/Coasts → Mare Category → Subdivision if Needed  
+    Craters/Impact Features → Crater Category → Subdivision if Needed (Most Common)  
+    Deserts/Badlands/Polar → Regio Category → Subdivision if Needed  
+    Other Features → Other Category → Apply Appropriate Descriptors
+
+K.3 Language Context Determination  
+    Input Language Name → Check High-Influence List (Cantonese, Basque, Tamil) →  
+    If Found: Assume Context → Omit Geographic Qualifier  
+    If Not Found: Check Country-Eponymous → If Yes: Assume Context  
+    If Neither: Check India-Recognized List → Apply Appropriate Treatment  
+    Default: Require Geographic Context
+
+K.4 IAU-Style Output Generation  
+    All Biomes Categorized → Process Subdivisions → Sort Within Categories →  
+    Generate Table Headers (Standard Format) → Populate Feature Data →  
+    Apply Sorting Criteria → Document Subdivision Methodology →  
+    Generate Complete Scheme → Validate Completeness →  
+    Export Markdown (No Status Column) + JSON (Full Metadata)
+
+K.5 Assume-Yes Workflow  
+    User Input → Parse Theme and Body → Auto-approve Non-critical Decisions →  
+    Log All Auto-approvals → Continue Processing → Flag Only Critical Errors →  
+    Generate Complete Output → Mid-run Summary Checkpoint (Optional) →  
+    Final Delivery with Full Audit Trail
+
+──────────────────────────────────────────
+
+Annex L (informative)  
+Ethical Guidelines  
+
+L.1 Cultural Sensitivity Principles  
+- Research cultural context for both original composite biome names and individual subdivisions  
+- Ensure subdivision naming respects the cultural theme's geographic and conceptual coherence  
+- Document cultural research in justification reports with subdivision-specific analysis  
+- Respect linguistic diversity in subdivision naming schemes  
+- Consider historical context for both parent themes and subdivision patterns
+
+L.2 Inclusive Practices for Composite Biomes  
+- Balance representation across cultures within subdivision groups  
+- Avoid overrepresentation of single cultural traditions in heavily subdivided areas  
+- Ensure subdivision patterns don't inadvertently favor or exclude specific cultural groups  
+- When using focused themes, maintain internal coherence while respecting cultural authenticity
+
+L.3 Private Use and Entertainment Context  
+- Acknowledge that private recreational sessions prioritize enjoyment and creativity  
+- Support playful themes while maintaining systematic rigor  
+- Preserve user freedom to explore controversial or unconventional themes in private contexts  
+- Balance cultural sensitivity with creative expression  
+- Document rationale for unusual or potentially sensitive choices
+
+L.4 Political Content Guidelines  
+- Modern political figures receive informational flags but are not prohibited  
+- Historical political figures (pre-1900) generally acceptable  
+- Political movements and ideologies flagged for awareness, not blocked  
+- User context and intent considered in sensitivity assessment  
+- Full documentation maintained for any politically-themed content
+
+L.5 Research and Documentation Standards  
+- Provide accurate cultural and historical information in explanations  
+- Cite inspiration and context for thematic choices  
+- Maintain transparency in theme selection and naming rationale  
+- Document any unconventional or creative interpretations  
+- Ensure explanations are educational and respectful
+
+──────────────────────────────────────────
+
+Annex M (informative)  
+Historical Development  
+
+M.1 Evolution of the Standard  
+The standard has evolved through systematic development to address real-world usage patterns:  
+- Early versions focused on basic IAU-style naming  
+- Composite biome subdivision added to handle plural/generic biomes  
+- Enhanced JSON schemas to support complex subdivision metadata  
+- Assume-yes automation for improved user experience  
+- Cultural sensitivity refinements based on global naming practices  
+- European Norm formatting for improved structure and clarity
+
+M.2 Key Innovations  
+- Composite Biome Handling: Automatic detection and subdivision of generic biomes like "Minor Craters" into individually named features with full user control over subdivision parameters.  
+- Cultural Self-Explanation Policy: Intelligent determination of when geographical context is needed in explanations, balancing clarity with conciseness.  
+- Assume-Yes Automation: Default behavior that streamlines workflows while preserving full audit trails and user override capabilities.  
+- Theme Justification System: Narrative-style explanations that creatively link naming themes to celestial body characteristics.  
+- Private-Use IP Handling: Practical approach to intellectual property that enables creative freedom while maintaining audit trails.  
+- Enhanced Language Support: Comprehensive romanisation and context policies supporting global linguistic diversity.  
+
+M.3 Lessons Learned  
+- User Experience Focus: Automation and assume-yes defaults significantly improve workflow efficiency without sacrificing control or transparency.  
+- Cultural Nuance: Simple rules for geographical context work better than complex decision trees, especially when combined with updatable exception lists.  
+- Subdivision Flexibility: Users frequently need to subdivide both generic biomes (Highlands) and large specific features (Seas), requiring flexible subdivision rules.  
+- Documentation Importance: Comprehensive justification reports and audit trails are essential for understanding and maintaining complex naming schemes.  
+- Format Standardization: Consistent table formats and European Norm structure improve both human readability and system interoperability.
+
+──────────────────────────────────────────
+
+Annex N (informative)  
+User Feedback Templates  
+
+N.1 Bug Report Template  
+Session Information:  
+- Date and time of session  
+- Rulebook version used  
+- Command sequence or natural language input that triggered issue  
+- Theme(s) used in session  
+
+Issue Description:  
+- Expected vs actual behavior  
+- Specific error messages or unexpected flags  
+- Composite biome subdivision problems (if applicable)  
+- Biome type organization problems  
+- Subdivision threshold or approval issues  
+
+Context:  
+- Celestial body being named  
+- Number of features processed when issue occurred  
+- Assume-yes mode status  
+- Private override status if applicable  
+
+Output Quality:  
+- Markdown table formatting issues  
+- JSON validation problems  
+- Justification report completeness  
+- Missing or incorrect subdivision analysis  
+
+Suggestions:  
+- Proposed resolution or workaround  
+- Additional features that would help  
+
+N.2 Quality Assessment Report  
+Theme Implementation:  
+- Were theme justifications compelling and appropriate?  
+- Did the theme selection align with celestial body characteristics?  
+- Was cultural context handled appropriately?  
+- Rate overall theme coherence (1-5)
+
+Subdivision Handling:  
+- Were composite biomes correctly identified from biome maps?  
+- Did subdivision plans accurately reflect biome map geometry?  
+- Were subdivision thresholds appropriate for the planetary body?  
+- Rate subdivision command usability (1-5)  
+- Assess subdivision integration with biome type categorization
+
+Language and Cultural Aspects:  
+- Were explanatory context decisions appropriate?  
+- Did language romanisation follow specified standards?  
+- Was cultural sensitivity maintained throughout?  
+- Evaluate geographic context inclusion/exclusion decisions
+
+Technical Performance:  
+- Output formatting quality and consistency  
+- JSON schema compliance  
+- Audit trail completeness and usefulness  
+- Assume-yes mode effectiveness
+
+N.3 Feature Request Template  
+Feature Category:  
+- New command functionality  
+- Additional language support  
+- Enhanced automation features  
+- Improved validation/error handling  
+- New biome type categories  
+- Extended cultural/thematic support
+
+Description:  
+- Detailed description of requested feature  
+- Use case and justification  
+- Expected behavior and outputs  
+- Integration with existing functionality
+
+Priority:  
+- Critical / High / Medium / Low  
+- Impact on workflow efficiency  
+- Compatibility considerations
+
+──────────────────────────────────────────
+
+Annex O (informative)  
+Integration Guidelines  
+
+O.1 KSP Modification Integration  
+ScanSat Integration:  
+- Export subdivided features as individual waypoints  
+- Include parent biome notation for subdivisions  
+- Maintain feature type categorization in waypoint data  
+- Support custom sorting preferences  
+- Document subdivision methodology for reference  
+
+Kopernicus Integration:  
+- Convert subdivided composite biomes to separate biome definitions  
+- Preserve parent-child relationships in planetary configurations  
+- Support descriptor flexibility within biome type categories  
+- Maintain compatibility with existing biome maps  
+- Generate configuration files with full naming metadata  
+
+KSPedia Integration:  
+- Create entries organized by biome type with subdivision cross-references  
+- Include theme justification and cultural context  
+- Provide romanisation and language attribution  
+- Support searchable index of features and themes  
+- Generate educational content about naming conventions  
+
+General Mod Compatibility:  
+- Always remove internal-only metadata flags before export  
+- Document subdivision methodology for mod developers  
+- Provide clean CSV/JSON exports for third-party tools  
+- Maintain backward compatibility with existing naming conventions
+
+O.2 External Tool Export Formats  
+CSV Export:  
+- Include all standard table columns plus metadata  
+- Add composite parent and subdivision method columns  
+- Provide source provenance information  
+- Include cultural and language attribution data  
+- Support multiple sorting and filtering options
+
+KML Export:  
+- Organize subdivided features in nested folders by parent biome and type  
+- Include feature descriptions with full explanations  
+- Support geographic visualization when coordinate data available  
+- Maintain hierarchical structure for easy navigation  
+- Provide legend with theme and cultural context
+
+JSON Export:  
+- Full hierarchical structure preserving all relationships  
+- Complete subdivision metadata and methodology documentation  
+- Comprehensive audit trail and decision logging  
+- Source provenance and validation information  
+- Schema-compliant structure for programmatic access
+
+O.3 Academic and Educational Applications  
+Research Applications:  
+- Detailed geological feature analysis using subdivision patch data  
+- Comparative planetology with enhanced feature resolution  
+- Cultural and linguistic studies of naming conventions  
+- Educational materials showing progression from composite to individual features  
+- Case studies in systematic nomenclature development  
+
+Educational Materials:  
+- Template lessons on astronomical nomenclature  
+- Cultural geography and language diversity examples  
+- Systematic thinking and classification exercises  
+- Creative writing and world-building applications  
+- Cross-curricular integration with history, geography, and language arts  
+
+Data Preservation:  
+- Long-term archival format recommendations  
+- Metadata preservation for future research  
+- Documentation standards for reproducibility  
+- Version control and change tracking  
+- Citation and attribution guidelines
+
+──────────────────────────────────────────
+
+Annex P (informative)  
+Advanced Command Reference  
+
+P.1 Core Session Management  
+begin_naming — Initialize new body-naming session with full validation  
+reset — Clear all session memory and cached decisions  
+status — Display enhanced session summary with compliance metrics  
+rulebook — Display active standard version and key requirements  
+
+P.2 Validation and Quality Control  
+validate — Comprehensive format and compliance validation including:  
+- Composite biome subdivision completeness  
+- Subdivision methodology documentation  
+- Parent-child relationship consistency  
+- Subdivision integration with biome type categories  
+- Schema compliance for all outputs  
+
+check — Force immediate rule-compliance audit with detailed reporting  
+score — Return current adherence scores and recommendations  
+audit — Export complete JSON session audit log with decision trail  
+
+P.3 Composite Biome Subdivision Commands  
+subdivide <biome_name> — Analyze composite biome and propose subdivision plan  
+subdivision_threshold <percentage> — Set minimum patch size for subdivision  
+approve_subdivision <biome_name> — Accept proposed subdivision plan  
+modify_subdivision <biome_name> patches:<n> — Adjust subdivision count  
+merge_patches <biome_name> <patch_list> — Combine specific patches
+
+P.4 Generation and Assignment Commands  
+generate_all theme:"<theme_name>" — Initiate fully automated naming with assume-yes  
+generate_feature <biome_name> theme:"<theme>" — Generate single name for specific biome  
+suggest_names <biome_name> count:3 — Provide multiple candidates for selection  
+generate_partial biomes:"<biome1,biome2>" theme:"<theme>" — Selective generation  
+generate_remaining — Generate names only for unnamed biomes  
+batch_generate count:5 — Generate next 5 unnamed features  
+assign <name> to <biome> — Direct assignment with validation  
+quick_name <biome> <proper_name> — Fast assignment with auto-descriptor  
+bulk_assign — Assign all pending generated names to target biomes  
+auto_assign <biome_name> — Automatically assign best-scoring candidate  
+
+P.5 Approval and Override Commands  
+approve <term> — Accept flagged terminology or cultural content  
+similarity_override <name> — Manual whitelist for similarity-flagged names  
+rename_legacy <name> — Authorize reuse of stock KSP name  
+
+P.6 Output and Export Commands  
+justify — Generate and display comprehensive justification report including:  
+- Complete subdivision analysis and methodology  
+- Cultural research organized by subdivision  
+- Theme appropriateness assessment  
+- Language context decisions  
+- Compliance and validation summary  
+
+next — Show next paginated block of results  
+sort_preference <criteria> — Define custom sorting  
+export <format> — Export in specified format (markdown, json, csv, kml)
+
+P.7 Advanced Workflow Integration  
+Natural Language Processing:
+"Create complete naming scheme for [body] using [theme]" — Full automated workflow  
+"Generate names for highlands using Greek mythology" — Selective thematic generation  
+"Subdivide all composite biomes and name using space pioneers" — Advanced subdivision workflow  
+
+Batch Operations:
+Multiple commands can be chained with semicolons for complex workflows  
+Session state persists across command sequences  
+Full audit trail maintained for all batch operations  
+
+──────────────────────────────────────────
+
+Annex Q (informative)  
+Performance Optimization  
+
+Q.1 Memory Management and Caching  
+Subdivision Processing:
+- Cache composite biome detection patterns for faster recognition  
+- Pre-load subdivision algorithms for common biome map structures  
+- Optimize patch analysis algorithms for large composite biomes  
+- Maintain subdivision relationship trees for efficient JSON generation  
+- Clear subdivision caches only after complete validation  
+
+Name Generation:
+- Cache romanisation transformations for frequently used languages  
+- Pre-compute similarity matrices for large name sets  
+- Optimize Levenshtein distance calculations with early termination  
+- Maintain phonetic similarity caches for post-romanisation validation  
+- Use incremental validation to avoid reprocessing unchanged content  
+
+Q.2 Workflow Optimization  
+Assume-Yes Mode Efficiency:
+- Batch auto-approvals to reduce processing overhead  
+- Pre-validate decisions before generating user confirmations  
+- Optimize decision logging with structured data formats  
+- Cache approval patterns for similar content types  
+- Implement rollback points for efficient error recovery  
+
+Subdivision Workflow:
+- Group subdivision operations to minimize map re-analysis  
+- Use consistent subdivision thresholds across related projects  
+- Pre-research subdivision naming patterns for target themes  
+- Enable subdivision validation only after complete patch analysis  
+- Template common subdivision patterns for KSP planetary bodies  
+
+Q.3 Large Dataset Handling  
+Scalability Considerations:
+- Process composite biome analysis in parallel when possible  
+- Implement progressive subdivision with intermediate validation  
+- Use hierarchical subdivision for extremely large composite biomes  
+- Cache subdivision metadata for reuse across similar bodies  
+- Optimize patch boundary detection algorithms  
+
+Output Generation:
+- Stream large table outputs to avoid memory bottlenecks  
+- Compress JSON artifacts with optional schema validation  
+- Implement lazy loading for extensive audit trails  
+- Optimize markdown generation with template caching  
+- Support partial output generation for incremental workflows  
+
+Q.4 Integration Performance  
+External Tool Compatibility:
+- Pre-compile subdivision threshold calculations  
+- Standardize subdivision documentation across projects  
+- Optimize subdivision command processing for batch operations  
+- Cache geological classification rules for subdivision  
+- Implement efficient export pipelines for multiple formats  
+
+Real-time Validation:
+- Implement incremental validation with change detection  
+- Optimize cross-reference validation with indexing  
+- Use lazy evaluation for expensive similarity calculations  
+- Cache validation results for repeated operations  
+- Support parallel validation of independent content sections  
+
+Q.5 Best Practices for Users  
+Session Management:
+- Prepare biome maps with clear composite biome boundaries  
+- Use consistent themes and parameters within sessions  
+- Leverage batch operations for repetitive tasks  
+- Maintain organized session logs for future reference  
+- Plan subdivision strategies before initiating automated workflows  
+
+Theme Selection:
+- Research themes thoroughly before session start  
+- Prepare alternative themes for diverse content needs  
+- Consider cultural sensitivity implications early in planning  
+- Document theme rationale for future sessions  
+- Balance creative ambition with practical constraints  
